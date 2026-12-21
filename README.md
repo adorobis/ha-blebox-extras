@@ -13,9 +13,9 @@ Its entities attach to the device the core integration already created.
 
 > Status: **0.1.0**. Runs on Home Assistant 2026.12 with a wLightBoxS and a Simon GO
 > shutter (shutterBox); Simon GO switches (switchBox, switchBoxD) are covered by tests
-> with data recorded from real devices. Settings and action writes follow the official
-> API documentation and the device's own web UI, and are tested against that recorded
-> data.
+> with data recorded from real devices. The settings write format (partial patches,
+> including per-relay settings) has been confirmed on all four device types. Action
+> writes follow the device's own web UI and are tested against recorded data only.
 
 ## What you get
 
