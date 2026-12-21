@@ -1,0 +1,151 @@
+{
+ "info": {
+  "device": {
+   "deviceName": "Laundry Blind",
+   "type": "shutterBox",
+   "product": "SimonGOShutter",
+   "hv": "KS_shB_2.2__KS_p55ST_0.4",
+   "fv": "0.1116",
+   "universe": 7,
+   "apiLevel": "20200518",
+   "iconSet": 18,
+   "categories": [
+    9
+   ],
+   "id": "aaaa00000004",
+   "ip": "192.168.1.50",
+   "availableFv": null
+  }
+ },
+ "settings": {
+  "settings": {
+   "deviceName": "Laundry Blind",
+   "iconSet": 18,
+   "tunnel": {
+    "enabled": 1
+   },
+   "buttonsLed": {
+    "reaction": 2,
+    "color": "ffffff",
+    "fieldsPreferences": [
+     {
+      "name": "reaction",
+      "values": [
+       0,
+       2
+      ]
+     }
+    ]
+   },
+   "buttonsBacklight": {
+    "enabled": 1,
+    "color": "070707"
+   },
+   "shutter": {
+    "controlType": 3,
+    "moveDirectionSwap": 0,
+    "inputsSwap": 0,
+    "calibrationParameters": {
+     "isCalibrated": 1,
+     "motorStartDelayMs": 0,
+     "maxTiltTimeUpMs": 1100,
+     "maxTiltTimeDownMs": 1100,
+     "fieldsPreferences": [
+      {
+       "name": "maxTiltTimeUpMs",
+       "minValue": 400,
+       "maxValue": 30000
+      },
+      {
+       "name": "maxTiltTimeDownMs",
+       "minValue": 400,
+       "maxValue": 30000
+      },
+      {
+       "name": "motorStartDelayMs",
+       "minValue": -5000,
+       "maxValue": 5000
+      }
+     ]
+    },
+    "moveTimeoutMs": 120000,
+    "limitThresholdVA": 25,
+    "tiltBehavior": 0,
+    "tiltBehaviorOnStop": 0,
+    "fieldsPreferences": [
+     {
+      "name": "controlType",
+      "values": [
+       1,
+       2,
+       3,
+       16,
+       17,
+       4,
+       5,
+       6,
+       7,
+       8,
+       10
+      ]
+     }
+    ]
+   },
+   "fieldsPreferences": [
+    {
+     "name": "iconSet",
+     "values": [
+      18,
+      19
+     ]
+    }
+   ]
+  }
+ },
+ "network": {
+  "ip": "192.168.1.50",
+  "ssid": "test-wifi",
+  "bssid": "aa:bb:cc:dd:ee:ff",
+  "mac": "02:00:00:00:00:01",
+  "channel": 1,
+  "station_status": 5,
+  "station_lag_detected": 0,
+  "station_lost_level": 1,
+  "apEnable": false,
+  "apSSID": "SimonGOShutter-aaaa00000004",
+  "apPasswd": "secret-ap-pass",
+  "tunnel_status": 5,
+  "tunnel_lag_detected": 0,
+  "tunnel_lost_level": 1
+ },
+ "uptime": {
+  "uptimeS": 1718
+ },
+ "extended": {
+  "shutter": {
+   "state": 2,
+   "currentPos": {
+    "position": 99,
+    "tilt": 100
+   },
+   "desiredPos": {
+    "position": 99,
+    "tilt": 100
+   },
+   "favPos": {
+    "position": 50,
+    "tilt": 50
+   },
+   "controlType": 3,
+   "calibrationParameters": {
+    "isCalibrated": 1,
+    "maxMoveTimeUpMs": 39781,
+    "maxMoveTimeDownMs": 39435,
+    "maxTiltTimeUpMs": 1100,
+    "maxTiltTimeDownMs": 1100,
+    "motorStartDelayMs": 0
+   }
+  }
+ },
+ "actions": null
+}

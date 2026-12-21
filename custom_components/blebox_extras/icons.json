@@ -1,0 +1,66 @@
+{
+  "entity": {
+    "switch": {
+      "cloud_tunnel": { "default": "mdi:cloud-check", "state": { "off": "mdi:cloud-off" } },
+      "cloud_event_log": { "default": "mdi:math-log" },
+      "status_led": { "default": "mdi:led-on", "state": { "off": "mdi:led-off" } },
+      "button_backlight": { "default": "mdi:lightbulb-on-outline", "state": { "off": "mdi:lightbulb-off-outline" } },
+      "power_measuring": { "default": "mdi:flash" },
+      "swap_direction": { "default": "mdi:swap-vertical" },
+      "swap_inputs": { "default": "mdi:swap-horizontal" },
+      "access_point": { "default": "mdi:access-point", "state": { "off": "mdi:access-point-off" } }
+    },
+    "select": {
+      "state_after_restart": { "default": "mdi:power-settings" },
+      "state_after_restart_relay": { "default": "mdi:power-settings" },
+      "output_mode": { "default": "mdi:electric-switch" },
+      "buttons_led_reaction": { "default": "mdi:led-variant-on" },
+      "control_type": { "default": "mdi:blinds" },
+      "button_mode": { "default": "mdi:gesture-tap-button" },
+      "led_output_mode": { "default": "mdi:sine-wave" },
+      "pwm_frequency": { "default": "mdi:sine-wave" },
+      "color_mode": { "default": "mdi:palette" }
+    },
+    "number": {
+      "overload_threshold": { "default": "mdi:flash-alert" },
+      "move_timeout": { "default": "mdi:timer-outline" },
+      "limit_threshold": { "default": "mdi:arrow-collapse-vertical" },
+      "soft_start": { "default": "mdi:speedometer-slow" },
+      "reverse_move": { "default": "mdi:undo" },
+      "slow_mode_power": { "default": "mdi:speedometer-slow" },
+      "tilt_min_angle": { "default": "mdi:angle-acute" },
+      "tilt_max_angle": { "default": "mdi:angle-obtuse" },
+      "default_for_time": { "default": "mdi:timer-cog-outline" },
+      "default_for_time_relay": { "default": "mdi:timer-cog-outline" }
+    },
+    "text": {
+      "buttons_led_color": { "default": "mdi:palette" },
+      "button_backlight_color": { "default": "mdi:palette" },
+      "action_url": { "default": "mdi:web" }
+    },
+    "sensor": {
+      "wifi_ssid": { "default": "mdi:wifi" },
+      "wifi_bssid": { "default": "mdi:router-wireless" },
+      "wifi_channel": { "default": "mdi:wifi-cog" },
+      "wifi_status": { "default": "mdi:wifi-check" },
+      "cloud_status": { "default": "mdi:cloud-outline" },
+      "api_level": { "default": "mdi:api" },
+      "max_move_time_up": { "default": "mdi:arrow-up-bold-box-outline" },
+      "max_move_time_down": { "default": "mdi:arrow-down-bold-box-outline" },
+      "tilt_time_up": { "default": "mdi:rotate-right" },
+      "tilt_time_down": { "default": "mdi:rotate-left" },
+      "motor_start_delay": { "default": "mdi:timer-sand" },
+      "actions": { "default": "mdi:gesture-tap" }
+    },
+    "binary_sensor": {
+      "power_measuring_calibrated": { "default": "mdi:tune-variant" },
+      "shutter_calibrated": { "default": "mdi:tune-variant" }
+    }
+  },
+  "services": {
+    "get_actions": { "service": "mdi:format-list-bulleted" },
+    "set_action": { "service": "mdi:gesture-tap" },
+    "delete_action": { "service": "mdi:delete-outline" },
+    "patch_settings": { "service": "mdi:cog-outline" }
+  }
+}

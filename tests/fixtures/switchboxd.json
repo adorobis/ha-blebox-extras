@@ -1,0 +1,891 @@
+{
+ "info": {
+  "device": {
+   "deviceName": "Side Wall",
+   "type": "switchBox",
+   "product": "SimonGOSwitchD",
+   "hv": "KS.shB.1.4.T.54T-0.4",
+   "fv": "0.1550",
+   "universe": 7,
+   "apiLevel": "20220505",
+   "categories": [
+    1
+   ],
+   "id": "aaaa00000001",
+   "ip": "192.168.1.50",
+   "availableFv": null
+  }
+ },
+ "settings": {
+  "settings": {
+   "deviceName": "Side Wall",
+   "tunnel": {
+    "enabled": 0,
+    "logEnabled": 0
+   },
+   "buttonsLed": {
+    "reaction": 1,
+    "fieldsPreferences": [
+     {
+      "name": "reaction",
+      "values": [
+       0,
+       1,
+       2
+      ]
+     }
+    ]
+   },
+   "buttonsBacklight": {
+    "enabled": 0
+   },
+   "relays": [
+    {
+     "stateAfterRestart": 2,
+     "defaultForTime": 0,
+     "name": "Led",
+     "iconSet": 48
+    },
+    {
+     "stateAfterRestart": 2,
+     "defaultForTime": 0,
+     "name": "Reflektory",
+     "iconSet": 31
+    }
+   ],
+   "switch": {
+    "outputMode": 0,
+    "outputOrder": [
+     0,
+     1
+    ]
+   },
+   "powerMeasuring": {
+    "enabled": 1,
+    "safetyValue": {
+     "activePower": 0,
+     "fieldsPreferences": [
+      {
+       "name": "activePower",
+       "minValue": 200,
+       "maxValue": 2300,
+       "specialValues": {
+        "off": 0
+       }
+      }
+     ]
+    },
+    "factoryCalibration": {
+     "isCalibrated": 0
+    }
+   },
+   "fieldsPreferences": [
+    {
+     "name": "iconSet",
+     "values": [
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      37,
+      47,
+      48,
+      49,
+      50,
+      69,
+      70,
+      71,
+      74,
+      76,
+      78,
+      79,
+      168,
+      169,
+      170,
+      248,
+      250,
+      252,
+      254,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191,
+      192,
+      193,
+      194,
+      195,
+      196,
+      197,
+      78,
+      79,
+      44,
+      43,
+      46,
+      60,
+      61,
+      35,
+      125,
+      40,
+      41,
+      45,
+      42,
+      128,
+      130,
+      132,
+      133,
+      134,
+      142,
+      38,
+      59,
+      36,
+      54,
+      58,
+      39,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      167
+     ]
+    }
+   ]
+  }
+ },
+ "network": {
+  "ip": "192.168.1.50",
+  "ssid": "test-wifi",
+  "bssid": "aa:bb:cc:dd:ee:ff",
+  "mac": "02:00:00:00:00:01",
+  "channel": 1,
+  "station_status": 5,
+  "station_lag_detected": 1,
+  "station_lost_level": 0,
+  "apEnable": false,
+  "apSSID": "SimonGOSwitchD-aaaa00000001",
+  "apPasswd": "secret-ap-pass",
+  "tunnel_status": 6,
+  "tunnel_lag_detected": 0,
+  "tunnel_lost_level": 0
+ },
+ "uptime": {
+  "uptimeS": 1990
+ },
+ "extended": {
+  "relays": [
+   {
+    "relay": 0,
+    "state": 0,
+    "stateAfterRestart": 2,
+    "defaultForTime": 0,
+    "forTimeLeftS": 0,
+    "forTimeEndState": 0,
+    "name": "Led",
+    "iconSet": 48
+   },
+   {
+    "relay": 1,
+    "state": 0,
+    "stateAfterRestart": 2,
+    "defaultForTime": 0,
+    "forTimeLeftS": 0,
+    "forTimeEndState": 0,
+    "name": "Reflektory",
+    "iconSet": 31
+   }
+  ],
+  "switch": {
+   "safety": {
+    "eventReason": 0,
+    "triggered": []
+   }
+  },
+  "powerMeasuring": {
+   "enabled": 1,
+   "powerConsumption": [
+    {
+     "periodS": 1990,
+     "value": 0.0,
+     "state": 2
+    }
+   ]
+  },
+  "sensors": [
+   {
+    "type": "activePower",
+    "value": 0,
+    "trend": 0,
+    "state": 2
+   }
+  ]
+ },
+ "actions": {
+  "actions": [
+   {
+    "id": 0,
+    "name": "IN1 - OUT1 OFF",
+    "input": 0,
+    "triggerType": 1,
+    "actionType": 3,
+    "lastCall": {
+     "timeElapsedS": -1
+    },
+    "relay": 0,
+    "forTime": 0,
+    "triggerParam": 0,
+    "intervalS": 0,
+    "throttleS": 0,
+    "ns": 0,
+    "param": ""
+   },
+   {
+    "id": 1,
+    "name": "IN2 - OUT1 ON",
+    "input": 1,
+    "triggerType": 1,
+    "actionType": 3,
+    "lastCall": {
+     "timeElapsedS": -1
+    },
+    "relay": 0,
+    "forTime": 0,
+    "triggerParam": 0,
+    "intervalS": 0,
+    "throttleS": 0,
+    "ns": 0,
+    "param": ""
+   },
+   {
+    "id": 2,
+    "name": "IN3 - OUT2 OFF",
+    "input": 2,
+    "triggerType": 1,
+    "actionType": 3,
+    "lastCall": {
+     "timeElapsedS": -1
+    },
+    "relay": 1,
+    "forTime": 0,
+    "triggerParam": 0,
+    "intervalS": 0,
+    "throttleS": 0,
+    "ns": 0,
+    "param": ""
+   },
+   {
+    "id": 3,
+    "name": "IN4 - OUT2 ON",
+    "input": 3,
+    "triggerType": 1,
+    "actionType": 3,
+    "lastCall": {
+     "timeElapsedS": -1
+    },
+    "relay": 1,
+    "forTime": 0,
+    "triggerParam": 0,
+    "intervalS": 0,
+    "throttleS": 0,
+    "ns": 0,
+    "param": ""
+   },
+   {
+    "id": 4,
+    "name": "Off Long 1",
+    "input": 2,
+    "triggerType": 2,
+    "actionType": 2,
+    "lastCall": {
+     "timeElapsedS": -1
+    },
+    "relay": 0,
+    "forTime": 0,
+    "triggerParam": 0,
+    "intervalS": 0,
+    "throttleS": 0,
+    "ns": 0,
+    "param": ""
+   },
+   {
+    "id": 5,
+    "name": "Off Long 2",
+    "input": 2,
+    "triggerType": 2,
+    "actionType": 2,
+    "lastCall": {
+     "timeElapsedS": -1
+    },
+    "relay": 1,
+    "forTime": 0,
+    "triggerParam": 0,
+    "intervalS": 0,
+    "throttleS": 0,
+    "ns": 0,
+    "param": ""
+   },
+   {
+    "id": 6,
+    "name": "On Long 1",
+    "input": 3,
+    "triggerType": 2,
+    "actionType": 1,
+    "lastCall": {
+     "timeElapsedS": -1
+    },
+    "relay": 0,
+    "forTime": 0,
+    "triggerParam": 0,
+    "intervalS": 0,
+    "throttleS": 0,
+    "ns": 0,
+    "param": ""
+   },
+   {
+    "id": 7,
+    "name": "On Long 2",
+    "input": 3,
+    "triggerType": 2,
+    "actionType": 1,
+    "lastCall": {
+     "timeElapsedS": -1
+    },
+    "relay": 1,
+    "forTime": 0,
+    "triggerParam": 0,
+    "intervalS": 0,
+    "throttleS": 0,
+    "ns": 0,
+    "param": ""
+   },
+   {
+    "id": 8,
+    "name": "Cover close long",
+    "input": 1,
+    "triggerType": 4,
+    "actionType": 50,
+    "lastCall": {
+     "timeElapsedS": -1
+    },
+    "triggerParam": 0,
+    "intervalS": 0,
+    "throttleS": 0,
+    "param": "http://192.168.1.10:8123/api/webhook/test-webhook-id"
+   },
+   {
+    "id": 9,
+    "name": "Cover open long",
+    "input": 0,
+    "triggerType": 4,
+    "actionType": 50,
+    "lastCall": {
+     "timeElapsedS": -1
+    },
+    "triggerParam": 0,
+    "intervalS": 0,
+    "throttleS": 0,
+    "param": "http://192.168.1.10:8123/api/webhook/test-webhook-id"
+   },
+   {
+    "id": 10,
+    "name": "In3 Long - Off Main",
+    "input": 2,
+    "triggerType": 2,
+    "actionType": 51,
+    "lastCall": {
+     "timeElapsedS": -1
+    },
+    "triggerParam": 0,
+    "intervalS": 0,
+    "throttleS": 0,
+    "param": "http://bbx-aaaa00000002.local/s/0"
+   },
+   {
+    "id": 11,
+    "name": "Cover stop in1",
+    "input": 0,
+    "triggerType": 3,
+    "actionType": 50,
+    "lastCall": {
+     "timeElapsedS": -1
+    },
+    "triggerParam": 0,
+    "intervalS": 0,
+    "throttleS": 0,
+    "param": "http://192.168.1.10:8123/api/webhook/test-webhook-id"
+   },
+   {
+    "id": 12,
+    "name": "Cover stop in2",
+    "input": 1,
+    "triggerType": 3,
+    "actionType": 50,
+    "lastCall": {
+     "timeElapsedS": -1
+    },
+    "triggerParam": 0,
+    "intervalS": 0,
+    "throttleS": 0,
+    "param": "http://192.168.1.10:8123/api/webhook/test-webhook-id"
+   },
+   {
+    "id": 13,
+    "name": "",
+    "input": 0,
+    "triggerType": 0,
+    "actionType": 0,
+    "lastCall": {
+     "timeElapsedS": -1
+    },
+    "param": ""
+   },
+   {
+    "id": 14,
+    "name": "",
+    "input": 0,
+    "triggerType": 0,
+    "actionType": 0,
+    "lastCall": {
+     "timeElapsedS": -1
+    },
+    "param": ""
+   },
+   {
+    "id": 15,
+    "name": "",
+    "input": 0,
+    "triggerType": 0,
+    "actionType": 0,
+    "lastCall": {
+     "timeElapsedS": -1
+    },
+    "param": ""
+   },
+   {
+    "id": 16,
+    "name": "",
+    "input": 0,
+    "triggerType": 0,
+    "actionType": 0,
+    "lastCall": {
+     "timeElapsedS": -1
+    },
+    "param": ""
+   },
+   {
+    "id": 17,
+    "name": "",
+    "input": 0,
+    "triggerType": 0,
+    "actionType": 0,
+    "lastCall": {
+     "timeElapsedS": -1
+    },
+    "param": ""
+   },
+   {
+    "id": 18,
+    "name": "",
+    "input": 0,
+    "triggerType": 0,
+    "actionType": 0,
+    "lastCall": {
+     "timeElapsedS": -1
+    },
+    "param": ""
+   },
+   {
+    "id": 19,
+    "name": "",
+    "input": 0,
+    "triggerType": 0,
+    "actionType": 0,
+    "lastCall": {
+     "timeElapsedS": -1
+    },
+    "param": ""
+   },
+   {
+    "id": 20,
+    "name": "",
+    "input": 0,
+    "triggerType": 0,
+    "actionType": 0,
+    "lastCall": {
+     "timeElapsedS": -1
+    },
+    "param": ""
+   },
+   {
+    "id": 21,
+    "name": "",
+    "input": 0,
+    "triggerType": 0,
+    "actionType": 0,
+    "lastCall": {
+     "timeElapsedS": -1
+    },
+    "param": ""
+   },
+   {
+    "id": 22,
+    "name": "",
+    "input": 0,
+    "triggerType": 0,
+    "actionType": 0,
+    "lastCall": {
+     "timeElapsedS": -1
+    },
+    "param": ""
+   },
+   {
+    "id": 23,
+    "name": "",
+    "input": 0,
+    "triggerType": 0,
+    "actionType": 0,
+    "lastCall": {
+     "timeElapsedS": -1
+    },
+    "param": ""
+   },
+   {
+    "id": 24,
+    "name": "",
+    "input": 0,
+    "triggerType": 0,
+    "actionType": 0,
+    "lastCall": {
+     "timeElapsedS": -1
+    },
+    "param": ""
+   },
+   {
+    "id": 25,
+    "name": "",
+    "input": 0,
+    "triggerType": 0,
+    "actionType": 0,
+    "lastCall": {
+     "timeElapsedS": -1
+    },
+    "param": ""
+   },
+   {
+    "id": 26,
+    "name": "",
+    "input": 0,
+    "triggerType": 0,
+    "actionType": 0,
+    "lastCall": {
+     "timeElapsedS": -1
+    },
+    "param": ""
+   },
+   {
+    "id": 27,
+    "name": "",
+    "input": 0,
+    "triggerType": 0,
+    "actionType": 0,
+    "lastCall": {
+     "timeElapsedS": -1
+    },
+    "param": ""
+   },
+   {
+    "id": 28,
+    "name": "",
+    "input": 0,
+    "triggerType": 0,
+    "actionType": 0,
+    "lastCall": {
+     "timeElapsedS": -1
+    },
+    "param": ""
+   },
+   {
+    "id": 29,
+    "name": "",
+    "input": 0,
+    "triggerType": 0,
+    "actionType": 0,
+    "lastCall": {
+     "timeElapsedS": -1
+    },
+    "param": ""
+   }
+  ],
+  "itemsLimit": 30,
+  "fieldsPreferences": [
+   {
+    "name": "triggerType",
+    "values": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     19,
+     42,
+     43
+    ],
+    "dependsOn": "input",
+    "constraints": [
+     {
+      "input": null,
+      "triggerType": [
+       19,
+       42,
+       43
+      ]
+     },
+     {
+      "input": 0,
+      "triggerType": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     },
+     {
+      "input": 1,
+      "triggerType": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     },
+     {
+      "input": 2,
+      "triggerType": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     },
+     {
+      "input": 3,
+      "triggerType": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     }
+    ]
+   },
+   {
+    "name": "triggerParam",
+    "dependsOn": "triggerType",
+    "constraints": [
+     {
+      "triggerType": 42,
+      "triggerParam": {
+       "minValue": 0,
+       "maxValue": 2300,
+       "multiplier": 1
+      }
+     },
+     {
+      "triggerType": 43,
+      "triggerParam": {
+       "minValue": 0,
+       "maxValue": 2300,
+       "multiplier": 1
+      }
+     }
+    ]
+   },
+   {
+    "name": "actionType",
+    "dependsOn": "triggerType",
+    "constraints": [
+     {
+      "triggerType": 1,
+      "actionType": [
+       1,
+       2,
+       3,
+       7,
+       8,
+       9,
+       10,
+       50,
+       51,
+       52,
+       53
+      ]
+     },
+     {
+      "triggerType": 2,
+      "actionType": [
+       1,
+       2,
+       3,
+       7,
+       8,
+       9,
+       10,
+       50,
+       51,
+       52,
+       53
+      ]
+     },
+     {
+      "triggerType": 3,
+      "actionType": [
+       1,
+       2,
+       3,
+       7,
+       8,
+       9,
+       10,
+       50,
+       51,
+       52,
+       53
+      ]
+     },
+     {
+      "triggerType": 4,
+      "actionType": [
+       1,
+       2,
+       3,
+       7,
+       8,
+       9,
+       10,
+       50,
+       51,
+       52,
+       53
+      ]
+     },
+     {
+      "triggerType": 5,
+      "actionType": [
+       1,
+       2,
+       3,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       50,
+       51,
+       52,
+       53
+      ]
+     },
+     {
+      "triggerType": 19,
+      "actionType": [
+       1,
+       2,
+       3,
+       7,
+       8,
+       9,
+       10,
+       50,
+       51
+      ]
+     },
+     {
+      "triggerType": 42,
+      "actionType": [
+       1,
+       2,
+       3,
+       7,
+       8,
+       9,
+       10,
+       50,
+       51,
+       52,
+       53
+      ]
+     },
+     {
+      "triggerType": 43,
+      "actionType": [
+       1,
+       2,
+       3,
+       7,
+       8,
+       9,
+       10,
+       50,
+       51,
+       52,
+       53
+      ]
+     }
+    ]
+   },
+   {
+    "name": "param",
+    "placeholders": [
+     "{s_state.0}",
+     "{power_w.0}"
+    ]
+   },
+   {
+    "name": "intervalS",
+    "dependsOn": "triggerType",
+    "dependsOnValues": [
+     42,
+     43
+    ],
+    "minValue": 0,
+    "maxValue": 65535
+   },
+   {
+    "name": "throttleS",
+    "dependsOn": "triggerType",
+    "dependsOnValues": [
+     42,
+     43
+    ],
+    "minValue": 0,
+    "maxValue": 65535
+   }
+  ]
+ }
+}

@@ -1,0 +1,128 @@
+get_actions:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: blebox_extras
+    include_empty:
+      default: false
+      selector:
+        boolean:
+
+set_action:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: blebox_extras
+    slot:
+      selector:
+        number:
+          min: 0
+          max: 63
+          mode: box
+    name:
+      example: "Button 1 long → HA webhook"
+      selector:
+        text:
+    input:
+      selector:
+        number:
+          min: 1
+          max: 8
+          mode: box
+    trigger:
+      selector:
+        select:
+          translation_key: trigger
+          options:
+            - short_click
+            - long_click
+            - falling_edge
+            - rising_edge
+            - any_edge
+            - periodic
+            - power_above
+            - power_below
+    action:
+      selector:
+        select:
+          translation_key: action
+          options:
+            - switch_on
+            - switch_off
+            - toggle
+            - direct
+            - invert
+            - switch_on_for_time
+            - http_get
+            - http_get_mdns
+            - notification
+    url:
+      example: "http://192.168.1.10:8123/api/webhook/my-webhook-id"
+      selector:
+        text:
+          type: url
+    relay:
+      selector:
+        number:
+          min: 1
+          max: 4
+          mode: box
+    for_time:
+      selector:
+        number:
+          min: 0
+          max: 65535
+          unit_of_measurement: s
+          mode: box
+    trigger_param:
+      selector:
+        number:
+          min: 0
+          max: 65535
+          mode: box
+    interval:
+      selector:
+        number:
+          min: 0
+          max: 65535
+          unit_of_measurement: s
+          mode: box
+    throttle:
+      selector:
+        number:
+          min: 0
+          max: 65535
+          unit_of_measurement: s
+          mode: box
+
+delete_action:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: blebox_extras
+    slot:
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 63
+          mode: box
+
+patch_settings:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: blebox_extras
+    settings:
+      required: true
+      example: '{"statusLed": {"enabled": 1}}'
+      selector:
+        object:

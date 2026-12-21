@@ -1,0 +1,5 @@
+# Keep pytest-homeassistant at the Home Assistant version tested against.
+pytest-homeassistant==2026.12.3
+pytest-cov==7.1.0
+# The tests keep a core BleBox entry around, which imports it on unload.
+blebox-uniapi==2.5.10

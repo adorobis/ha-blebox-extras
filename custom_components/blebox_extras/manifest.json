@@ -1,0 +1,13 @@
+{
+  "domain": "blebox_extras",
+  "name": "BleBox Extras",
+  "after_dependencies": ["blebox"],
+  "codeowners": ["@adorobis"],
+  "config_flow": true,
+  "documentation": "https://github.com/adorobis/ha-blebox-extras",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/adorobis/ha-blebox-extras/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

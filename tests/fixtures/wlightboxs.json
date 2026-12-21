@@ -1,0 +1,152 @@
+{
+ "info": {
+  "device": {
+   "deviceName": "Stairs LED",
+   "type": "wLightBox",
+   "product": "wLightBoxS",
+   "hv": "s_wLBS.2.4",
+   "fv": "0.1028",
+   "universe": 0,
+   "apiLevel": "20200229",
+   "iconSet": 48,
+   "categories": [
+    1
+   ],
+   "id": "aaaa00000003",
+   "ip": "192.168.1.50",
+   "availableFv": null
+  }
+ },
+ "settings": {
+  "settings": {
+   "deviceName": "Stairs LED",
+   "iconSet": 48,
+   "tunnel": {
+    "enabled": 1,
+    "logEnabled": 0
+   },
+   "statusLed": {
+    "enabled": 1
+   },
+   "rgbw": {
+    "colorMode": 3,
+    "outputMode": 1,
+    "pwmFreq": 600,
+    "fieldsPreferences": [
+     {
+      "name": "colorMode",
+      "values": [
+       3
+      ],
+      "disabled": 1
+     },
+     {
+      "name": "pwmFreq",
+      "values": [
+       486,
+       600,
+       1200,
+       1250
+      ]
+     },
+     {
+      "name": "outputMode",
+      "values": [
+       1,
+       2
+      ]
+     },
+     {
+      "name": "buttonMode",
+      "values": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       11,
+       12
+      ]
+     }
+    ],
+    "buttonMode": 4
+   },
+   "fieldsPreferences": [
+    {
+     "name": "iconSet",
+     "values": [
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      37,
+      44,
+      46,
+      49,
+      50,
+      47,
+      48,
+      69,
+      70,
+      71,
+      74,
+      76,
+      78,
+      79
+     ]
+    }
+   ]
+  }
+ },
+ "network": {
+  "ip": "192.168.1.50",
+  "ssid": "test-wifi",
+  "bssid": "aa:bb:cc:dd:ee:ff",
+  "mac": "02:00:00:00:00:01",
+  "channel": 1,
+  "station_status": 5,
+  "station_lag_detected": 0,
+  "station_lost_level": 0,
+  "apEnable": false,
+  "apSSID": "wLightBoxS-aaaa00000003",
+  "apPasswd": "secret-ap-pass",
+  "tunnel_status": 5,
+  "tunnel_lag_detected": 0,
+  "tunnel_lost_level": 0
+ },
+ "uptime": {
+  "uptimeS": 9805
+ },
+ "extended": {
+  "rgbw": {
+   "desiredColor": "00",
+   "currentColor": "00",
+   "lastOnColor": "66",
+   "durationsMs": {
+    "colorFade": 400,
+    "effectFade": 10000,
+    "effectStep": 0
+   },
+   "effectID": 1,
+   "colorMode": 3,
+   "favColors": {
+    "0": "ff",
+    "1": "c0",
+    "2": "80",
+    "3": "40",
+    "4": "00"
+   },
+   "effectsNames": {
+    "0": "NONE",
+    "1": "Fade",
+    "2": "STROBO",
+    "3": "BELL"
+   }
+  }
+ },
+ "actions": null
+}

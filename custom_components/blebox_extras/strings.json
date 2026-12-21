@@ -1,0 +1,431 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Extend a BleBox device",
+        "description": "Pick a device already set up in the BleBox integration. Settings, diagnostics and actions are added to that device.",
+        "data": {
+          "blebox_entry_id": "BleBox device"
+        }
+      },
+      "confirm": {
+        "title": "Extend {name}?",
+        "description": "Add settings, diagnostics and actions for {name} ({host})."
+      }
+    },
+    "abort": {
+      "no_devices": "Every BleBox device is already extended, or there is none.",
+      "already_configured": "This device is already extended."
+    }
+  },
+  "entity": {
+    "switch": {
+      "cloud_tunnel": {
+        "name": "Cloud connection"
+      },
+      "cloud_event_log": {
+        "name": "Cloud event log"
+      },
+      "status_led": {
+        "name": "Status LED"
+      },
+      "button_backlight": {
+        "name": "Button backlight"
+      },
+      "power_measuring": {
+        "name": "Power measuring"
+      },
+      "swap_direction": {
+        "name": "Swap direction"
+      },
+      "swap_inputs": {
+        "name": "Swap inputs"
+      },
+      "access_point": {
+        "name": "Wi-Fi access point"
+      }
+    },
+    "select": {
+      "state_after_restart": {
+        "name": "State after power loss",
+        "state": {
+          "off": "Off",
+          "on": "On",
+          "last_state": "Last state",
+          "opposite_state": "Opposite state"
+        }
+      },
+      "state_after_restart_relay": {
+        "name": "{relay} state after power loss",
+        "state": {
+          "off": "Off",
+          "on": "On",
+          "last_state": "Last state",
+          "opposite_state": "Opposite state"
+        }
+      },
+      "output_mode": {
+        "name": "Output mode",
+        "state": {
+          "independent": "Independent",
+          "push_pull": "Only one at a time"
+        }
+      },
+      "buttons_led_reaction": {
+        "name": "Button LED reaction",
+        "state": {
+          "reaction_0": "Mode 0",
+          "reaction_1": "Mode 1",
+          "reaction_2": "Mode 2"
+        }
+      },
+      "control_type": {
+        "name": "Control type",
+        "state": {
+          "segmented_shutter": "Segmented shutter",
+          "no_positioning": "Without positioning",
+          "tilt_shutter": "Tilt shutter (venetian blind)",
+          "window_opener": "Window opener",
+          "material_shutter": "Material shutter",
+          "awning": "Awning",
+          "screen": "Screen",
+          "curtain_no_positioning": "Curtain without positioning",
+          "roof_segmented_shutter": "Roof shutter",
+          "servomotor": "Servomotor",
+          "curtain_one_sided": "Curtain, one-sided",
+          "curtain_two_sided": "Curtain, two-sided",
+          "tilt_only": "Tilt only",
+          "pergola_roof": "Pergola roof",
+          "pergola_roof_tilt_only": "Pergola roof, tilt only"
+        }
+      },
+      "button_mode": {
+        "name": "Button mode",
+        "state": {
+          "none": "None",
+          "on_off_full": "On/off (100%)",
+          "on_off_last": "On/off (last brightness)",
+          "on_off_full_dimming": "On/off (100%) with dimming",
+          "on_off_last_dimming": "On/off (last brightness) with dimming"
+        }
+      },
+      "led_output_mode": {
+        "name": "Output signal",
+        "state": {
+          "linearized_pwm": "Linearized PWM",
+          "linearized_inverted_pwm": "Linearized inverted PWM",
+          "linear_pwm": "Linear PWM",
+          "linearized_cc_pwm": "Linearized CC PWM"
+        }
+      },
+      "pwm_frequency": {
+        "name": "PWM frequency (Hz)"
+      },
+      "color_mode": {
+        "name": "Colour mode",
+        "state": {
+          "rgbw": "RGBW",
+          "rgb": "RGB",
+          "mono": "Mono (4 channels)",
+          "rgb_or_w": "RGB or W",
+          "ct": "Colour temperature",
+          "ct_x2": "Colour temperature ×2"
+        }
+      }
+    },
+    "number": {
+      "overload_threshold": {
+        "name": "Overload threshold"
+      },
+      "move_timeout": {
+        "name": "Move timeout"
+      },
+      "limit_threshold": {
+        "name": "End-stop detection threshold"
+      },
+      "soft_start": {
+        "name": "Soft start"
+      },
+      "reverse_move": {
+        "name": "Reverse move"
+      },
+      "slow_mode_power": {
+        "name": "Slow mode power"
+      },
+      "tilt_min_angle": {
+        "name": "Tilt minimum angle"
+      },
+      "tilt_max_angle": {
+        "name": "Tilt maximum angle"
+      },
+      "default_for_time": {
+        "name": "On-for-time default"
+      },
+      "default_for_time_relay": {
+        "name": "{relay} on-for-time default"
+      }
+    },
+    "text": {
+      "buttons_led_color": {
+        "name": "Button LED colour"
+      },
+      "button_backlight_color": {
+        "name": "Button backlight colour"
+      },
+      "action_url": {
+        "name": "Action {name} URL"
+      }
+    },
+    "sensor": {
+      "wifi_ssid": {
+        "name": "Wi-Fi network"
+      },
+      "wifi_bssid": {
+        "name": "Wi-Fi access point MAC"
+      },
+      "wifi_channel": {
+        "name": "Wi-Fi channel"
+      },
+      "wifi_status": {
+        "name": "Wi-Fi status",
+        "state": {
+          "not_configured": "Not configured",
+          "connecting": "Connecting",
+          "wrong_password": "Wrong password",
+          "network_not_found": "Network not found",
+          "connection_failed": "Connection failed",
+          "connected": "Connected",
+          "unknown": "Unknown"
+        }
+      },
+      "cloud_status": {
+        "name": "Cloud status",
+        "state": {
+          "waiting_for_wifi": "Waiting for Wi-Fi",
+          "connecting": "Connecting",
+          "dns_failed": "Internet unreachable (DNS)",
+          "server_not_found": "Server not found",
+          "connection_broken": "Connection broken",
+          "connected": "Connected",
+          "disabled": "Disabled",
+          "unknown": "Unknown"
+        }
+      },
+      "last_restart": {
+        "name": "Last restart"
+      },
+      "api_level": {
+        "name": "API level"
+      },
+      "max_move_time_up": {
+        "name": "Full opening time"
+      },
+      "max_move_time_down": {
+        "name": "Full closing time"
+      },
+      "tilt_time_up": {
+        "name": "Tilt opening time"
+      },
+      "tilt_time_down": {
+        "name": "Tilt closing time"
+      },
+      "motor_start_delay": {
+        "name": "Motor start delay"
+      },
+      "actions": {
+        "name": "Configured actions",
+        "unit_of_measurement": "actions"
+      }
+    },
+    "binary_sensor": {
+      "overload_protection": {
+        "name": "Overload protection"
+      },
+      "power_measuring_calibrated": {
+        "name": "Power measuring calibrated"
+      },
+      "shutter_calibrated": {
+        "name": "Calibrated"
+      },
+      "wifi_lag": {
+        "name": "Wi-Fi lag"
+      },
+      "cloud_lag": {
+        "name": "Cloud lag"
+      }
+    }
+  },
+  "exceptions": {
+    "blebox_entry_missing": {
+      "message": "The BleBox integration entry this device belonged to was removed. Delete this entry."
+    },
+    "blebox_entry_not_loaded": {
+      "message": "Waiting for the BleBox integration to load the device."
+    },
+    "blebox_device_missing": {
+      "message": "The BleBox device is not in the device registry yet."
+    },
+    "device_mismatch": {
+      "message": "{host} is now a different device ({found})."
+    },
+    "invalid_option": {
+      "message": "Unknown option {option}."
+    },
+    "below_minimum": {
+      "message": "The device accepts {off} (off) or at least {minimum}."
+    },
+    "device_not_extended": {
+      "message": "Device {device_id} is not set up in BleBox Extras."
+    },
+    "no_actions": {
+      "message": "This device has no actions engine."
+    },
+    "no_free_slot": {
+      "message": "All action slots are in use."
+    },
+    "unknown_slot": {
+      "message": "The device has no slot {slot}."
+    },
+    "trigger_and_action_required": {
+      "message": "A new action needs a trigger and an action."
+    },
+    "url_required": {
+      "message": "URL actions need a URL."
+    },
+    "unknown_input": {
+      "message": "Input {input} does not exist: the device has {count}."
+    },
+    "trigger_not_supported": {
+      "message": "The device does not support trigger {trigger} here."
+    },
+    "action_not_supported": {
+      "message": "The device does not allow action {action} with trigger {trigger}."
+    }
+  },
+  "services": {
+    "get_actions": {
+      "name": "Get actions",
+      "description": "Returns the action slots configured on the device, URLs included.",
+      "fields": {
+        "device_id": {
+          "name": "Device",
+          "description": "A BleBox device extended by BleBox Extras."
+        },
+        "include_empty": {
+          "name": "Include empty slots",
+          "description": "Also list unused slots."
+        }
+      }
+    },
+    "set_action": {
+      "name": "Set action",
+      "description": "Creates an action in a free slot, or changes the given slot. Fields left out keep their value.",
+      "fields": {
+        "device_id": {
+          "name": "Device",
+          "description": "A BleBox device extended by BleBox Extras."
+        },
+        "slot": {
+          "name": "Slot",
+          "description": "Slot to change. Leave out to use the first free slot."
+        },
+        "name": {
+          "name": "Name",
+          "description": "Name shown in the wBox app."
+        },
+        "input": {
+          "name": "Input",
+          "description": "Physical input (button), counted from 1."
+        },
+        "trigger": {
+          "name": "Trigger",
+          "description": "What starts the action."
+        },
+        "action": {
+          "name": "Action",
+          "description": "What the device does."
+        },
+        "url": {
+          "name": "URL",
+          "description": "Address to call, for the URL actions."
+        },
+        "relay": {
+          "name": "Relay",
+          "description": "Relay (output) for relay actions, counted from 1."
+        },
+        "for_time": {
+          "name": "For time",
+          "description": "Duration for Switch on for time."
+        },
+        "trigger_param": {
+          "name": "Trigger parameter",
+          "description": "Period in seconds (periodic) or power in W (power triggers)."
+        },
+        "interval": {
+          "name": "Interval",
+          "description": "Power triggers: re-check interval."
+        },
+        "throttle": {
+          "name": "Throttle",
+          "description": "Power triggers: minimum time between calls."
+        }
+      }
+    },
+    "delete_action": {
+      "name": "Delete action",
+      "description": "Clears an action slot.",
+      "fields": {
+        "device_id": {
+          "name": "Device",
+          "description": "A BleBox device extended by BleBox Extras."
+        },
+        "slot": {
+          "name": "Slot",
+          "description": "Action slot number, as returned by Get actions."
+        }
+      }
+    },
+    "patch_settings": {
+      "name": "Patch settings",
+      "description": "Sends a raw partial settings object to /api/settings/set, for settings without an entity.",
+      "fields": {
+        "device_id": {
+          "name": "Device",
+          "description": "A BleBox device extended by BleBox Extras."
+        },
+        "settings": {
+          "name": "Settings",
+          "description": "Partial settings object, as in /api/settings/state."
+        }
+      }
+    }
+  },
+  "selector": {
+    "trigger": {
+      "options": {
+        "short_click": "Short click",
+        "long_click": "Long click",
+        "falling_edge": "Falling edge (release)",
+        "rising_edge": "Rising edge (press)",
+        "any_edge": "Any edge",
+        "periodic": "Periodic timer",
+        "power_above": "Power above threshold",
+        "power_below": "Power below threshold"
+      }
+    },
+    "action": {
+      "options": {
+        "switch_on": "Switch on",
+        "switch_off": "Switch off",
+        "toggle": "Toggle",
+        "direct": "Follow input",
+        "invert": "Follow input inverted",
+        "switch_on_for_time": "Switch on for time",
+        "http_get": "Call URL (HTTP GET)",
+        "http_get_mdns": "Call URL on a BleBox device (mDNS)",
+        "notification": "Push notification (cloud)"
+      }
+    }
+  }
+}

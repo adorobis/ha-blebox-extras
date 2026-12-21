@@ -1,0 +1,431 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Rozszerz urządzenie BleBox",
+        "description": "Wybierz urządzenie skonfigurowane w integracji BleBox. Ustawienia, diagnostyka i akcje zostaną dodane do tego urządzenia.",
+        "data": {
+          "blebox_entry_id": "Urządzenie BleBox"
+        }
+      },
+      "confirm": {
+        "title": "Rozszerzyć {name}?",
+        "description": "Dodać ustawienia, diagnostykę i akcje dla {name} ({host})?"
+      }
+    },
+    "abort": {
+      "no_devices": "Wszystkie urządzenia BleBox są już rozszerzone lub nie ma żadnego.",
+      "already_configured": "To urządzenie jest już rozszerzone."
+    }
+  },
+  "entity": {
+    "switch": {
+      "cloud_tunnel": {
+        "name": "Połączenie z chmurą"
+      },
+      "cloud_event_log": {
+        "name": "Dziennik zdarzeń w chmurze"
+      },
+      "status_led": {
+        "name": "Dioda statusu"
+      },
+      "button_backlight": {
+        "name": "Podświetlenie przycisków"
+      },
+      "power_measuring": {
+        "name": "Pomiar mocy"
+      },
+      "swap_direction": {
+        "name": "Zamień kierunek"
+      },
+      "swap_inputs": {
+        "name": "Zamień wejścia"
+      },
+      "access_point": {
+        "name": "Punkt dostępowy Wi-Fi"
+      }
+    },
+    "select": {
+      "state_after_restart": {
+        "name": "Stan po zaniku zasilania",
+        "state": {
+          "off": "Wyłączony",
+          "on": "Włączony",
+          "last_state": "Ostatni stan",
+          "opposite_state": "Stan przeciwny"
+        }
+      },
+      "state_after_restart_relay": {
+        "name": "{relay} – stan po zaniku zasilania",
+        "state": {
+          "off": "Wyłączony",
+          "on": "Włączony",
+          "last_state": "Ostatni stan",
+          "opposite_state": "Stan przeciwny"
+        }
+      },
+      "output_mode": {
+        "name": "Tryb wyjść",
+        "state": {
+          "independent": "Niezależne",
+          "push_pull": "Tylko jedno naraz"
+        }
+      },
+      "buttons_led_reaction": {
+        "name": "Reakcja diod przycisków",
+        "state": {
+          "reaction_0": "Tryb 0",
+          "reaction_1": "Tryb 1",
+          "reaction_2": "Tryb 2"
+        }
+      },
+      "control_type": {
+        "name": "Typ sterowania",
+        "state": {
+          "segmented_shutter": "Roleta segmentowa",
+          "no_positioning": "Bez pozycjonowania",
+          "tilt_shutter": "Żaluzja z lamelami",
+          "window_opener": "Otwieracz okna",
+          "material_shutter": "Roleta materiałowa",
+          "awning": "Markiza",
+          "screen": "Ekran",
+          "curtain_no_positioning": "Zasłona bez pozycjonowania",
+          "roof_segmented_shutter": "Roleta dachowa",
+          "servomotor": "Siłownik",
+          "curtain_one_sided": "Zasłona jednostronna",
+          "curtain_two_sided": "Zasłona dwustronna",
+          "tilt_only": "Tylko lamele",
+          "pergola_roof": "Dach pergoli",
+          "pergola_roof_tilt_only": "Dach pergoli, tylko lamele"
+        }
+      },
+      "button_mode": {
+        "name": "Tryb przycisku",
+        "state": {
+          "none": "Brak",
+          "on_off_full": "Wł./wył. (100%)",
+          "on_off_last": "Wł./wył. (ostatnia jasność)",
+          "on_off_full_dimming": "Wł./wył. (100%) ze ściemnianiem",
+          "on_off_last_dimming": "Wł./wył. (ostatnia jasność) ze ściemnianiem"
+        }
+      },
+      "led_output_mode": {
+        "name": "Sygnał wyjściowy",
+        "state": {
+          "linearized_pwm": "PWM zlinearyzowany",
+          "linearized_inverted_pwm": "PWM zlinearyzowany odwrócony",
+          "linear_pwm": "PWM liniowy",
+          "linearized_cc_pwm": "PWM zlinearyzowany CC"
+        }
+      },
+      "pwm_frequency": {
+        "name": "Częstotliwość PWM (Hz)"
+      },
+      "color_mode": {
+        "name": "Tryb koloru",
+        "state": {
+          "rgbw": "RGBW",
+          "rgb": "RGB",
+          "mono": "Mono (4 kanały)",
+          "rgb_or_w": "RGB lub W",
+          "ct": "Temperatura barwowa",
+          "ct_x2": "Temperatura barwowa ×2"
+        }
+      }
+    },
+    "number": {
+      "overload_threshold": {
+        "name": "Próg przeciążenia"
+      },
+      "move_timeout": {
+        "name": "Maksymalny czas ruchu"
+      },
+      "limit_threshold": {
+        "name": "Próg wykrywania krańcówki"
+      },
+      "soft_start": {
+        "name": "Łagodny start"
+      },
+      "reverse_move": {
+        "name": "Ruch wsteczny"
+      },
+      "slow_mode_power": {
+        "name": "Moc trybu wolnego"
+      },
+      "tilt_min_angle": {
+        "name": "Minimalny kąt lameli"
+      },
+      "tilt_max_angle": {
+        "name": "Maksymalny kąt lameli"
+      },
+      "default_for_time": {
+        "name": "Domyślny czas włączenia"
+      },
+      "default_for_time_relay": {
+        "name": "{relay} – domyślny czas włączenia"
+      }
+    },
+    "text": {
+      "buttons_led_color": {
+        "name": "Kolor diod przycisków"
+      },
+      "button_backlight_color": {
+        "name": "Kolor podświetlenia przycisków"
+      },
+      "action_url": {
+        "name": "Akcja {name} – URL"
+      }
+    },
+    "sensor": {
+      "wifi_ssid": {
+        "name": "Sieć Wi-Fi"
+      },
+      "wifi_bssid": {
+        "name": "MAC punktu dostępowego Wi-Fi"
+      },
+      "wifi_channel": {
+        "name": "Kanał Wi-Fi"
+      },
+      "wifi_status": {
+        "name": "Status Wi-Fi",
+        "state": {
+          "not_configured": "Nieskonfigurowane",
+          "connecting": "Łączenie",
+          "wrong_password": "Błędne hasło",
+          "network_not_found": "Nie znaleziono sieci",
+          "connection_failed": "Błąd połączenia",
+          "connected": "Połączono",
+          "unknown": "Nieznany"
+        }
+      },
+      "cloud_status": {
+        "name": "Status chmury",
+        "state": {
+          "waiting_for_wifi": "Oczekiwanie na Wi-Fi",
+          "connecting": "Łączenie",
+          "dns_failed": "Brak internetu (DNS)",
+          "server_not_found": "Nie znaleziono serwera",
+          "connection_broken": "Połączenie przerwane",
+          "connected": "Połączono",
+          "disabled": "Wyłączone",
+          "unknown": "Nieznany"
+        }
+      },
+      "last_restart": {
+        "name": "Ostatni restart"
+      },
+      "api_level": {
+        "name": "Poziom API"
+      },
+      "max_move_time_up": {
+        "name": "Czas pełnego otwarcia"
+      },
+      "max_move_time_down": {
+        "name": "Czas pełnego zamknięcia"
+      },
+      "tilt_time_up": {
+        "name": "Czas obrotu lameli w górę"
+      },
+      "tilt_time_down": {
+        "name": "Czas obrotu lameli w dół"
+      },
+      "motor_start_delay": {
+        "name": "Opóźnienie startu silnika"
+      },
+      "actions": {
+        "name": "Skonfigurowane akcje",
+        "unit_of_measurement": "akcji"
+      }
+    },
+    "binary_sensor": {
+      "overload_protection": {
+        "name": "Zabezpieczenie przeciążeniowe"
+      },
+      "power_measuring_calibrated": {
+        "name": "Pomiar mocy skalibrowany"
+      },
+      "shutter_calibrated": {
+        "name": "Skalibrowana"
+      },
+      "wifi_lag": {
+        "name": "Opóźnienia Wi-Fi"
+      },
+      "cloud_lag": {
+        "name": "Opóźnienia chmury"
+      }
+    }
+  },
+  "exceptions": {
+    "blebox_entry_missing": {
+      "message": "Wpis integracji BleBox dla tego urządzenia został usunięty. Usuń ten wpis."
+    },
+    "blebox_entry_not_loaded": {
+      "message": "Oczekiwanie na załadowanie urządzenia przez integrację BleBox."
+    },
+    "blebox_device_missing": {
+      "message": "Urządzenia BleBox nie ma jeszcze w rejestrze urządzeń."
+    },
+    "device_mismatch": {
+      "message": "Pod adresem {host} jest teraz inne urządzenie ({found})."
+    },
+    "invalid_option": {
+      "message": "Nieznana opcja {option}."
+    },
+    "below_minimum": {
+      "message": "Urządzenie przyjmuje {off} (wyłączone) lub co najmniej {minimum}."
+    },
+    "device_not_extended": {
+      "message": "Urządzenie {device_id} nie jest skonfigurowane w BleBox Extras."
+    },
+    "no_actions": {
+      "message": "To urządzenie nie obsługuje akcji."
+    },
+    "no_free_slot": {
+      "message": "Wszystkie sloty akcji są zajęte."
+    },
+    "unknown_slot": {
+      "message": "Urządzenie nie ma slotu {slot}."
+    },
+    "trigger_and_action_required": {
+      "message": "Nowa akcja wymaga wyzwalacza i akcji."
+    },
+    "url_required": {
+      "message": "Akcje URL wymagają adresu URL."
+    },
+    "unknown_input": {
+      "message": "Wejście {input} nie istnieje: urządzenie ma {count}."
+    },
+    "trigger_not_supported": {
+      "message": "Urządzenie nie obsługuje tutaj wyzwalacza {trigger}."
+    },
+    "action_not_supported": {
+      "message": "Urządzenie nie pozwala na akcję {action} z wyzwalaczem {trigger}."
+    }
+  },
+  "services": {
+    "get_actions": {
+      "name": "Pobierz akcje",
+      "description": "Zwraca akcje skonfigurowane w urządzeniu, łącznie z adresami URL.",
+      "fields": {
+        "device_id": {
+          "name": "Urządzenie",
+          "description": "Urządzenie BleBox rozszerzone przez BleBox Extras."
+        },
+        "include_empty": {
+          "name": "Uwzględnij puste sloty",
+          "description": "Pokaż również nieużywane sloty."
+        }
+      }
+    },
+    "set_action": {
+      "name": "Ustaw akcję",
+      "description": "Tworzy akcję w wolnym slocie lub zmienia wskazany slot. Pominięte pola zachowują wartość.",
+      "fields": {
+        "device_id": {
+          "name": "Urządzenie",
+          "description": "Urządzenie BleBox rozszerzone przez BleBox Extras."
+        },
+        "slot": {
+          "name": "Slot",
+          "description": "Slot do zmiany. Pomiń, aby użyć pierwszego wolnego."
+        },
+        "name": {
+          "name": "Nazwa",
+          "description": "Nazwa widoczna w aplikacji wBox."
+        },
+        "input": {
+          "name": "Wejście",
+          "description": "Wejście fizyczne (przycisk), liczone od 1."
+        },
+        "trigger": {
+          "name": "Wyzwalacz",
+          "description": "Co uruchamia akcję."
+        },
+        "action": {
+          "name": "Akcja",
+          "description": "Co robi urządzenie."
+        },
+        "url": {
+          "name": "URL",
+          "description": "Adres do wywołania (dla akcji URL)."
+        },
+        "relay": {
+          "name": "Przekaźnik",
+          "description": "Przekaźnik (wyjście) dla akcji przekaźnika, liczony od 1."
+        },
+        "for_time": {
+          "name": "Na czas",
+          "description": "Czas dla akcji Włącz na czas."
+        },
+        "trigger_param": {
+          "name": "Parametr wyzwalacza",
+          "description": "Okres w sekundach (timer) lub moc w W (wyzwalacze mocy)."
+        },
+        "interval": {
+          "name": "Interwał",
+          "description": "Wyzwalacze mocy: interwał sprawdzania."
+        },
+        "throttle": {
+          "name": "Ograniczenie",
+          "description": "Wyzwalacze mocy: minimalny odstęp między wywołaniami."
+        }
+      }
+    },
+    "delete_action": {
+      "name": "Usuń akcję",
+      "description": "Czyści slot akcji.",
+      "fields": {
+        "device_id": {
+          "name": "Urządzenie",
+          "description": "Urządzenie BleBox rozszerzone przez BleBox Extras."
+        },
+        "slot": {
+          "name": "Slot",
+          "description": "Numer slotu akcji, jak w wyniku Pobierz akcje."
+        }
+      }
+    },
+    "patch_settings": {
+      "name": "Zmień ustawienia",
+      "description": "Wysyła surowy, częściowy obiekt ustawień do /api/settings/set – dla ustawień bez encji.",
+      "fields": {
+        "device_id": {
+          "name": "Urządzenie",
+          "description": "Urządzenie BleBox rozszerzone przez BleBox Extras."
+        },
+        "settings": {
+          "name": "Ustawienia",
+          "description": "Częściowy obiekt ustawień, jak w /api/settings/state."
+        }
+      }
+    }
+  },
+  "selector": {
+    "trigger": {
+      "options": {
+        "short_click": "Krótkie kliknięcie",
+        "long_click": "Długie kliknięcie",
+        "falling_edge": "Zbocze opadające (puszczenie)",
+        "rising_edge": "Zbocze narastające (wciśnięcie)",
+        "any_edge": "Dowolne zbocze",
+        "periodic": "Timer cykliczny",
+        "power_above": "Moc powyżej progu",
+        "power_below": "Moc poniżej progu"
+      }
+    },
+    "action": {
+      "options": {
+        "switch_on": "Włącz",
+        "switch_off": "Wyłącz",
+        "toggle": "Przełącz",
+        "direct": "Kopiuj stan wejścia",
+        "invert": "Odwróć stan wejścia",
+        "switch_on_for_time": "Włącz na czas",
+        "http_get": "Wywołaj URL (HTTP GET)",
+        "http_get_mdns": "Wywołaj URL urządzenia BleBox (mDNS)",
+        "notification": "Powiadomienie push (chmura)"
+      }
+    }
+  }
+}
