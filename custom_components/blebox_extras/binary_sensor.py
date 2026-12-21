@@ -84,14 +84,12 @@ BINARY_SENSORS: tuple[ExtrasBinaryDescription, ...] = (
         device_class=BinarySensorDeviceClass.PROBLEM,
         value_fn=lambda d: _flag((d.network or {}).get("station_lag_detected")),
         exists_fn=lambda d: "station_lag_detected" in (d.network or {}),
-        entity_registry_enabled_default=False,
     ),
     ExtrasBinaryDescription(
         key="cloud_lag",
         device_class=BinarySensorDeviceClass.PROBLEM,
         value_fn=lambda d: _flag((d.network or {}).get("tunnel_lag_detected")),
         exists_fn=lambda d: "tunnel_lag_detected" in (d.network or {}),
-        entity_registry_enabled_default=False,
     ),
 )
 

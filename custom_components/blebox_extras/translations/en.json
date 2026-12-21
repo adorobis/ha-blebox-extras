@@ -172,9 +172,6 @@
       },
       "button_backlight_color": {
         "name": "Button backlight colour"
-      },
-      "action_url": {
-        "name": "Action {name} URL"
       }
     },
     "sensor": {

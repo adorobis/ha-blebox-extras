@@ -18,7 +18,12 @@ from homeassistant.const import (
 )
 from homeassistant.core import CoreState, Event, HomeAssistant, callback
 from homeassistant.exceptions import ConfigEntryError, ConfigEntryNotReady
-from homeassistant.helpers import config_validation as cv, device_registry as dr, discovery_flow
+from homeassistant.helpers import (
+    config_validation as cv,
+    device_registry as dr,
+    discovery_flow,
+    entity_registry as er,
+)
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.typing import ConfigType
 
@@ -107,6 +112,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: BleBoxExtrasConfigEntry)
     coordinator.device_entry = device
 
     entry.runtime_data = coordinator
+    _remove_retired_entities(hass, entry)
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
 
     # The core entry may move to another IP: follow it.
@@ -114,6 +120,14 @@ async def async_setup_entry(hass: HomeAssistant, entry: BleBoxExtrasConfigEntry)
         hass.config_entries.async_schedule_reload(entry.entry_id)
 
     entry.async_on_unload(blebox_entry.add_update_listener(_core_entry_updated))
+
+
+def _remove_retired_entities(hass: HomeAssistant, entry: BleBoxExtrasConfigEntry) -> None:
+    """Drop the URL text entities of 0.1.0 (removed in 0.2.0)."""
+    reg = er.async_get(hass)
+    for ent in er.async_entries_for_config_entry(reg, entry.entry_id):
+        if ent.domain == "text" and "_action_url_" in ent.unique_id:
+            reg.async_remove(ent.entity_id)
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: BleBoxExtrasConfigEntry) -> None:

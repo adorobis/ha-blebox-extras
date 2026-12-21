@@ -35,8 +35,7 @@
     },
     "text": {
       "buttons_led_color": { "default": "mdi:palette" },
-      "button_backlight_color": { "default": "mdi:palette" },
-      "action_url": { "default": "mdi:web" }
+      "button_backlight_color": { "default": "mdi:palette" }
     },
     "sensor": {
       "wifi_ssid": { "default": "mdi:wifi" },

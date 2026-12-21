@@ -11,7 +11,7 @@ Control stays with the core integration. BleBox Extras does not replace it, crea
 devices of its own, and does not touch your existing entities, history or automations.
 Its entities attach to the device the core integration already created.
 
-> Status: **0.1.0**. Runs on Home Assistant 2026.12 with a wLightBoxS and a Simon GO
+> Status: **0.2.0**. Runs on Home Assistant 2026.12 with a wLightBoxS and a Simon GO
 > shutter (shutterBox); Simon GO switches (switchBox, switchBoxD) are covered by tests
 > with data recorded from real devices. The settings write format (partial patches,
 > including per-relay settings) has been confirmed on all four device types. Action
@@ -29,6 +29,11 @@ from the device's own `fieldsPreferences`, so other BleBox models get what they 
 | shutterBox (Simon GO shutter) | Control type, swap direction, swap inputs, move timeout, end-stop detection threshold, button LED and backlight colours, soft start / reverse move / slow mode / tilt angles (when the device has them) | Calibrated, full opening and closing times, tilt times, motor start delay |
 | wLightBox, wLightBoxS | Button mode, output signal, PWM frequency, colour mode (when the device allows changing it) | |
 
+Only the most used entities are enabled when a device is added: state after power loss,
+button LED reaction and colour, button backlight and its colour, status LED and the
+configured actions sensor. The rest is created disabled; enable what you need on the
+device page.
+
 Firmware updates are not included: the core integration already has an update entity.
 
 ### Actions
@@ -37,11 +42,8 @@ Devices with the actions engine (switchBox family: Simon GO switches, buttonBox,
 actionBox) keep up to 30 rules such as *button 2 long click → call this URL*. BleBox
 Extras gives you:
 
-- a **text entity per URL action** (*Action ⟨name⟩ URL*), to change the address an
-  action calls, for example after Home Assistant moved to another IP; other fields of the
-  slot are left as they are,
-- a **Configured actions** sensor with the list of rules in its attributes (webhook ids
-  hidden; the list is not recorded),
+- a read-only **Configured actions** sensor with the list of rules in its attributes
+  (webhook ids hidden; the list is not recorded),
 - actions to read, create, change and delete rules:
 
 | Action | What it does |

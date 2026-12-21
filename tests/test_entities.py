@@ -11,6 +11,8 @@ from pytest_homeassistant.test_util.aiohttp import AiohttpClientMocker
 
 from .conftest import setup_device
 
+pytestmark = pytest.mark.usefixtures("entity_registry_enabled_by_default")
+
 
 def _entities(hass: HomeAssistant, device_id: str) -> dict[str, er.RegistryEntry]:
     reg = er.async_get(hass)
@@ -42,10 +44,7 @@ async def test_switchboxd_entities(hass: HomeAssistant, aioclient_mock: AiohttpC
         "power_measuring_calibrated",
     ):
         assert key in ents, key
-    # One URL text per HTTP action slot (8, 9, 10 mDNS, 11, 12).
-    assert {k for k in ents if k.startswith("action_url_")} == {
-        f"action_url_{i}" for i in (8, 9, 10, 11, 12)
-    }
+    assert not any(k.startswith("action_url") for k in ents)
     # Attached to the core device, not a device of its own.
     assert all(e.device_id == dev.id for e in ents.values())
 

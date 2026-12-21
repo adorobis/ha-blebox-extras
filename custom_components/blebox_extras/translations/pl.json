@@ -172,9 +172,6 @@
       },
       "button_backlight_color": {
         "name": "Kolor podświetlenia przycisków"
-      },
-      "action_url": {
-        "name": "Akcja {name} – URL"
       }
     },
     "sensor": {

@@ -172,7 +172,6 @@ def build(lang):
             "button_backlight_color": {
                 "name": L("Button backlight colour", "Kolor podświetlenia przycisków")
             },
-            "action_url": {"name": L("Action {name} URL", "Akcja {name} – URL")},
         },
         "sensor": {
             "wifi_ssid": {"name": L("Wi-Fi network", "Sieć Wi-Fi")},

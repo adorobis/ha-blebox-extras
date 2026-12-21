@@ -10,6 +10,19 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from .coordinator import BleBoxExtrasCoordinator, DeviceData
 from .helpers import get_path
 
+# Everything else is created disabled; users enable what they need.
+ENABLED_BY_DEFAULT = frozenset(
+    {
+        "state_after_restart",
+        "buttons_led_reaction",
+        "buttons_led_color",
+        "button_backlight",
+        "button_backlight_color",
+        "status_led",
+        "actions",
+    }
+)
+
 
 class BleBoxExtrasEntity(CoordinatorEntity[BleBoxExtrasCoordinator]):
     """An extra entity on an existing BleBox device."""
@@ -30,6 +43,7 @@ class BleBoxExtrasEntity(CoordinatorEntity[BleBoxExtrasCoordinator]):
         self._attr_unique_id = f"{coordinator.device_id}_{description.key}{unique_suffix}"
         # No device info of our own: link to the device the core integration owns.
         self.device_entry = coordinator.device_entry
+        self._attr_entity_registry_enabled_default = description.key in ENABLED_BY_DEFAULT
         if placeholders:
             self._attr_translation_placeholders = placeholders
 

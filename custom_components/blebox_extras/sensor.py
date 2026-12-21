@@ -68,13 +68,11 @@ SENSORS: tuple[ExtrasSensorDescription, ...] = (
         key="wifi_bssid",
         value_fn=lambda d: (d.network or {}).get("bssid") or None,
         exists_fn=_net("bssid"),
-        entity_registry_enabled_default=False,
     ),
     ExtrasSensorDescription(
         key="wifi_channel",
         value_fn=lambda d: (d.network or {}).get("channel"),
         exists_fn=_net("channel"),
-        entity_registry_enabled_default=False,
     ),
     ExtrasSensorDescription(
         key="wifi_status",
@@ -100,7 +98,6 @@ SENSORS: tuple[ExtrasSensorDescription, ...] = (
         key="api_level",
         value_fn=lambda d: d.info.get("apiLevel"),
         exists_fn=lambda d: "apiLevel" in d.info,
-        entity_registry_enabled_default=False,
     ),
     ExtrasSensorDescription(
         key="max_move_time_up",
@@ -135,7 +132,6 @@ SENSORS: tuple[ExtrasSensorDescription, ...] = (
         native_unit_of_measurement=UnitOfTime.MILLISECONDS,
         value_fn=lambda d: _ms(get_path(d.settings, (*_CAL, "motorStartDelayMs"))),
         exists_fn=lambda d: has_path(d.settings, (*_CAL, "motorStartDelayMs")),
-        entity_registry_enabled_default=False,
     ),
     ExtrasSensorDescription(
         key="actions",

@@ -30,7 +30,6 @@ SWITCHES: tuple[SettingSwitchDescription, ...] = (
     SettingSwitchDescription(
         key="cloud_event_log",
         path=("tunnel", "logEnabled"),
-        entity_registry_enabled_default=False,
     ),
     SettingSwitchDescription(key="status_led", path=("statusLed", "enabled")),
     SettingSwitchDescription(key="button_backlight", path=("buttonsBacklight", "enabled")),

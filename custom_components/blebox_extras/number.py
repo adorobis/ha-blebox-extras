@@ -121,7 +121,6 @@ DEFAULT_FOR_TIME = SettingNumberDescription(
     device_class=NumberDeviceClass.DURATION,
     native_min_value=0,
     native_max_value=65535,
-    entity_registry_enabled_default=False,
 )
 
 

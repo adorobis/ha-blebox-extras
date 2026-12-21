@@ -1,55 +1,42 @@
-"""BleBox Extras icon: a wall switch with a settings gear in the corner.
-Light and dark variants, 256 and 512 px."""
+"""BleBox Extras icon: the BleBox brand icon with a "+" badge in the corner.
 
-import math
+The base image is the core BleBox icon from brands.home-assistant.io (blebox/icon@2x.png).
+Writes icon, icon@2x, dark_icon and dark_icon@2x (256 and 512 px) into the given folder.
+"""
+
+import base64
 from pathlib import Path
 import sys
 
 import cairosvg
 
+HERE = Path(__file__).parent
 OUT = Path(sys.argv[1])
+BASE = base64.b64encode((HERE / "blebox_icon@2x.png").read_bytes()).decode()
 
-
-def gear(cx: float, cy: float, r: float, teeth: int, fill: str, hole: str) -> str:
-    pts = []
-    for i in range(teeth * 2):
-        a = math.pi * i / teeth
-        rr = r if i % 2 == 0 else r * 0.78
-        for da in (-0.17, 0.17):
-            pts.append((cx + rr * math.cos(a + da), cy + rr * math.sin(a + da)))
-    path = "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in pts) + " Z"
-    return (
-        f'<path d="{path}" fill="{fill}"/>'
-        f'<circle cx="{cx}" cy="{cy}" r="{r * 0.34:.1f}" fill="{hole}"/>'
-    )
+BADGE = "#F28C1C"  # orange: stands apart from the BleBox blue and grey
 
 
 def svg(dark: bool) -> str:
-    plate = "#263238" if dark else "#ECEFF1"
-    edge = "#90A4AE" if dark else "#546E7A"
-    key = "#37474F" if dark else "#FFFFFF"
-    led = "#18BCF2" if dark else "#1E88E5"
-    gear_fill = "#FFB300"
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <rect x="28" y="20" width="160" height="200" rx="26" fill="{plate}" stroke="{edge}" stroke-width="8"/>
-  <rect x="52" y="46" width="112" height="70" rx="12" fill="{key}" stroke="{edge}" stroke-width="6"/>
-  <rect x="52" y="124" width="112" height="70" rx="12" fill="{key}" stroke="{edge}" stroke-width="6"/>
-  <circle cx="108" cy="64" r="7" fill="{led}"/>
-  <circle cx="108" cy="142" r="7" fill="{led}"/>
-  {gear(190, 190, 54, 8, gear_fill, plate)}
+    ring = "#1C1C1C" if dark else "#FFFFFF"
+    cx = cy = 404
+    r = 92
+    arm, w = 52, 26
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<image href="data:image/png;base64,{BASE}" width="512" height="512"/>
+<circle cx="{cx}" cy="{cy}" r="{r + 14}" fill="{ring}"/>
+<circle cx="{cx}" cy="{cy}" r="{r}" fill="{BADGE}"/>
+<rect x="{cx - arm}" y="{cy - w / 2}" width="{2 * arm}" height="{w}" rx="{w / 2}" fill="#FFFFFF"/>
+<rect x="{cx - w / 2}" y="{cy - arm}" width="{w}" height="{2 * arm}" rx="{w / 2}" fill="#FFFFFF"/>
 </svg>"""
 
 
-OUT.mkdir(parents=True, exist_ok=True)
 for dark in (False, True):
     prefix = "dark_icon" if dark else "icon"
-    src = svg(dark)
-    (Path(__file__).parent / f"{prefix}.svg").write_text(src)
     for size, suffix in ((256, ""), (512, "@2x")):
         cairosvg.svg2png(
-            bytestring=src.encode(),
+            bytestring=svg(dark).encode(),
             write_to=str(OUT / f"{prefix}{suffix}.png"),
             output_width=size,
             output_height=size,
         )
-print("written to", OUT)

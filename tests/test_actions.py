@@ -1,10 +1,9 @@
-"""Action slots: URL text entities and the get/set/delete services."""
+"""Action slots: the get/set/delete services."""
 
 from __future__ import annotations
 
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ServiceValidationError
-from homeassistant.helpers import entity_registry as er
 import pytest
 from pytest_homeassistant.test_util.aiohttp import AiohttpClientMocker
 
@@ -12,39 +11,9 @@ from custom_components.blebox_extras.const import DOMAIN
 
 from .conftest import setup_device
 
+pytestmark = pytest.mark.usefixtures("entity_registry_enabled_by_default")
+
 WEBHOOK = "http://192.168.1.10:8123/api/webhook/test-webhook-id"
-
-
-async def test_url_text_edits_only_param(hass: HomeAssistant, aioclient_mock: AiohttpClientMocker):
-    _, device, _ = await setup_device(hass, aioclient_mock, "switchboxd")
-    entity_id = er.async_get(hass).async_get_entity_id(
-        "text", DOMAIN, f"{device.device_id}_action_url_9"
-    )
-    state = hass.states.get(entity_id)
-    assert state.state == WEBHOOK
-    assert "Cover open long" in state.attributes["friendly_name"]
-
-    await hass.services.async_call(
-        "text",
-        "set_value",
-        {"entity_id": entity_id, "value": "http://192.168.1.11:8123/api/webhook/new"},
-        blocking=True,
-    )
-    kind, body = device.writes[-1]
-    assert kind == "action"
-    assert body == {
-        "action": {
-            "id": 9,
-            "name": "Cover open long",
-            "input": 0,
-            "triggerType": 4,
-            "actionType": 50,
-            "triggerParam": 0,
-            "intervalS": 0,
-            "throttleS": 0,
-            "param": "http://192.168.1.11:8123/api/webhook/new",
-        }
-    }
 
 
 async def test_get_actions(hass: HomeAssistant, aioclient_mock: AiohttpClientMocker):
@@ -99,11 +68,6 @@ async def test_set_new_and_delete(hass: HomeAssistant, aioclient_mock: AiohttpCl
         "param": "http://192.168.1.10:8123/api/webhook/x",
     }
     assert result["action"]["slot"] == 6
-    # The new slot gets a URL text entity.
-    await hass.async_block_till_done()
-    assert er.async_get(hass).async_get_entity_id(
-        "text", DOMAIN, f"{device.device_id}_action_url_6"
-    )
 
     # A relay action copies the relay family's shape (relay/forTime/ns).
     await hass.services.async_call(
