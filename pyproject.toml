@@ -24,3 +24,4 @@ source = ["custom_components/blebox_extras"]
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["PLR0915"]
 "scripts/*" = ["E501", "E731"]
+"assets/*" = ["E501"]  # SVG markup
