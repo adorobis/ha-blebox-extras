@@ -76,7 +76,14 @@ COLOR_MODE = {
     "ct": t("Colour temperature", "Temperatura barwowa"),
     "ct_x2": t("Colour temperature ×2", "Temperatura barwowa ×2"),
 }
-REACTION = {f"reaction_{i}": t(f"Mode {i}", f"Tryb {i}") for i in range(3)}
+REACTION = {
+    "none": t("No reaction", "Brak reakcji"),
+    "while_pressed": t("Brighter while pressed", "Jaśniej podczas naciśnięcia"),
+    "while_active": t(
+        "Brighter while output is on (or cover moves)",
+        "Jaśniej, gdy wyjście włączone (lub roleta w ruchu)",
+    ),
+}
 TRIGGER = {
     "short_click": t("Short click", "Krótkie kliknięcie"),
     "long_click": t("Long click", "Długie kliknięcie"),

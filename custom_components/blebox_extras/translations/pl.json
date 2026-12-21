@@ -75,9 +75,9 @@
       "buttons_led_reaction": {
         "name": "Reakcja diod przycisków",
         "state": {
-          "reaction_0": "Tryb 0",
-          "reaction_1": "Tryb 1",
-          "reaction_2": "Tryb 2"
+          "none": "Brak reakcji",
+          "while_pressed": "Jaśniej podczas naciśnięcia",
+          "while_active": "Jaśniej, gdy wyjście włączone (lub roleta w ruchu)"
         }
       },
       "control_type": {

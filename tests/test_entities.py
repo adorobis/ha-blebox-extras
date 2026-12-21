@@ -54,6 +54,9 @@ async def test_switchboxd_entities(hass: HomeAssistant, aioclient_mock: AiohttpC
     assert hass.states.get(ents["wifi_status"].entity_id).state == "connected"
     assert hass.states.get(ents["cloud_status"].entity_id).state == "disabled"
     assert hass.states.get(ents["actions"].entity_id).state == "13"
+    reaction = hass.states.get(ents["buttons_led_reaction"].entity_id)
+    assert reaction.state == "while_pressed"
+    assert reaction.attributes["options"] == ["none", "while_pressed", "while_active"]
     assert hass.states.get(ents["overload_protection"].entity_id).state == STATE_OFF
     overload = hass.states.get(ents["overload_threshold"].entity_id)
     assert float(overload.state) == 0

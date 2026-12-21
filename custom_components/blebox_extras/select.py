@@ -11,6 +11,7 @@ from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from .const import (
+    BUTTONS_LED_REACTION,
     DOMAIN,
     RGBW_BUTTON_MODE,
     RGBW_COLOR_MODE,
@@ -47,7 +48,7 @@ SELECTS: tuple[SettingSelectDescription, ...] = (
     SettingSelectDescription(
         key="buttons_led_reaction",
         path=("buttonsLed", "reaction"),
-        labels={0: "reaction_0", 1: "reaction_1", 2: "reaction_2"},
+        labels=BUTTONS_LED_REACTION,
     ),
     SettingSelectDescription(
         key="control_type", path=("shutter", "controlType"), labels=SHUTTER_CONTROL_TYPE

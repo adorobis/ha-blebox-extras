@@ -11,7 +11,7 @@ Control stays with the core integration. BleBox Extras does not replace it, crea
 devices of its own, and does not touch your existing entities, history or automations.
 Its entities attach to the device the core integration already created.
 
-> Status: **0.2.0**. Runs on Home Assistant 2026.12 with a wLightBoxS and a Simon GO
+> Status: **0.2.1**. Runs on Home Assistant 2026.12 with a wLightBoxS and a Simon GO
 > shutter (shutterBox); Simon GO switches (switchBox, switchBoxD) are covered by tests
 > with data recorded from real devices. The settings write format (partial patches,
 > including per-relay settings) has been confirmed on all four device types. Action
@@ -99,8 +99,10 @@ control).
   `POST /api/settings/set` and one-slot `POST /api/actions/set`, as the device's own web
   UI does. The enum labels come from the official OpenAPI documentation
   (technical.blebox.eu) and from the device's web UI. Values the documentation does not
-  name (some shutter control types, wLightBox button modes 11 and 12, button LED reaction
-  modes) appear as their number.
+  name (some shutter control types, wLightBox button modes 11 and 12) appear as their
+  number. The button LED reaction modes are not documented either; their names come from
+  testing: no reaction, brighter while pressed, brighter while the output is on (or the
+  cover moves).
 - Shutter tilt times and motor start delay are shown read-only: they live in
   `calibrationParameters`, where a write can also start or clear the calibration.
 - wLightBox fade times are not included: the API only takes them together with a colour.

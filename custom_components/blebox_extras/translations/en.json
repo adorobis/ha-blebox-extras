@@ -75,9 +75,9 @@
       "buttons_led_reaction": {
         "name": "Button LED reaction",
         "state": {
-          "reaction_0": "Mode 0",
-          "reaction_1": "Mode 1",
-          "reaction_2": "Mode 2"
+          "none": "No reaction",
+          "while_pressed": "Brighter while pressed",
+          "while_active": "Brighter while output is on (or cover moves)"
         }
       },
       "control_type": {

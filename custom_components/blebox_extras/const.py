@@ -101,3 +101,10 @@ TUNNEL_STATUS: Final = {
     5: "connected",
     6: "disabled",
 }
+
+# buttonsLed.reaction: not in the API docs; meanings observed on Simon GO switches and shutter.
+BUTTONS_LED_REACTION: Final = {
+    0: "none",  # LED stays as it is
+    1: "while_pressed",  # brighter while the button is held
+    2: "while_active",  # brighter while the relay is on / the cover moves
+}
